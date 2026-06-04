@@ -14,7 +14,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+# Python build lib (root only — do not ignore tf_frontend/src/lib/)
+/lib/
 lib64/
 parts/
 sdist/
@@ -134,8 +135,10 @@ celerybeat.pid
 # SageMath parsed files
 *.sage.py
 
-# Environments
+# Environments (keep *.example tracked)
 .env
+.env.*
+!.env.example
 .envrc
 .venv
 env/
@@ -205,3 +208,56 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Node / frontend (tf_frontend)
+node_modules/
+dist/
+dev-dist/
+.output/
+.nitro/
+.vinxi/
+.tanstack/
+.wrangler/
+.turbo/
+.vite/
+*.tsbuildinfo
+.eslintcache
+coverage/
+*.local
+
+# Lockfiles: commit bun.lock and/or package-lock.json (not ignored)
+
+# Local uploads / runtime data
+uploads/
+media/
+storage/
+tmp/
+temp/
+
+# Secrets & credentials (never commit)
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets/
+.secrets/
+
+# Docker local overrides
+docker-compose.override.yml
+docker-compose.*.local.yml
+
+# IDE & editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# Cursor local state (rules in .cursor/rules/ can be committed separately)
+.cursor/
